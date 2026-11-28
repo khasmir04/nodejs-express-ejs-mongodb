@@ -25,15 +25,13 @@
             </div>
             <div class="d-flex flex-wrap">
               <% articles.forEach((article) => { %>
-              <div class="p-3 col-3">
+              <div class="p-3 col col-md-6 col-lg-4 col-xl-3">
                 <div class="card">
                   <img src="<%= article.imageSrc %>" alt="" />
                   <h4 class="text-center mt-2">"<%= article.title %>"</h4>
-                  <p class="text-center">
-                    <%= article.completed ? "Done " : "In-progress" %>
-                  </p>
+                  <p class="text-center"><%= article.order %></p>
                   <p class="badge rounded-pill bg-light order">
-                    <%= article.order %>
+                    <%= article.completed ? "Done " : "In-progress" %>
                   </p>
                   <div class="card-body">
                     <p class="card-title">
@@ -43,7 +41,11 @@
                     <p>
                       Article ID: <span class="fw-bold"><%= article.id %></span>
                     </p>
-                    <p>"<%= article.description %>"</p>
+                    <p>
+                      Summary:<span class="d-block"
+                        >"<%= article.description %>"</span
+                      >
+                    </p>
                   </div>
                   <div class="row justify-content-center mb-3 px-3">
                     <div class="col">

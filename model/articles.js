@@ -7,7 +7,7 @@ const articleSchema = new schema({
     required: true
   },
   order: {
-    type: Number,
+    type: String,
     required: true
   },
   completed: {
