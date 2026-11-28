@@ -1,4 +1,5 @@
 const Articles = require('../model/articles')
+const uniqid = require('uniqid')
 
 // Create Article
 const article_add_form = (req, res) => {
@@ -9,6 +10,7 @@ const article_add = (req, res) => {
   const body = req.body
   const modifiedBody = {
     ...body,
+    order: uniqid('AON:'),
     completed: body.completed === 'on' ? true : false,
     imageSrc: "https://dummyimage.com/400x300/000/fff"
   }
